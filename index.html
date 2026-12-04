@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MAISON LUMIÈRE — Timeless Elegance</title>
+<style>
+  /* ===== Theme tokens ===== */
+  :root{
+    --ivory:#faf7f2;
+    --ivory-2:#f3ede4;
+    --ink:#1c1b19;
+    --ink-soft:#4a453e;
+    --muted:#8a8178;
+    --gold:#a98a5b;
+    --gold-deep:#8a6d40;
+    --line:#e4dccf;
+    --white:#ffffff;
+    --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans:'Helvetica Neue', Arial, system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;
+  }
+  .btn{
+    display:inline-block;font-family:var(--sans);font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;padding:15px 34px;border:1px solid var(--ink);
+    background:var(--ink);color:var(--ivory);transition:.35s ease;cursor:pointer;
+  }
+  .btn:hover{background:transparent;color:var(--ink);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn.ghost:hover{background:var(--ink);color:var(--ivory);}
+
+  /* ===== Announcement bar ===== */
+  .announce{
+    background:var(--ink);color:var(--ivory);text-align:center;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;
+  }
+  .announce span{color:var(--gold);}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand{
+    font-family:var(--serif);font-size:26px;letter-spacing:.18em;font-weight:500;
+  }
+  .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.42em;
+    color:var(--muted);text-align:center;margin-top:-2px;}
+  nav ul{display:flex;gap:34px;list-style:none;}
+  nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
+    position:relative;padding:4px 0;transition:.3s;}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold);transition:.3s;}
+  nav a:hover{color:var(--ink);}
+  nav a:hover::after{width:100%;}
+  .nav-icons{display:flex;gap:22px;align-items:center;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-soft);}
+  .nav-icons span{cursor:pointer;transition:.3s;}
+  .nav-icons span:hover{color:var(--gold-deep);}
+
+  /* ===== Hero ===== */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:620px;align-items:stretch;}
+  .hero-copy{
+    background:var(--ivory);padding:96px 64px;display:flex;flex-direction:column;
+    justify-content:center;
+  }
+  .hero-copy h1{
+    font-family:var(--serif);font-weight:500;font-size:clamp(34px,6vw,62px);line-height:1.05;
+    letter-spacing:.01em;margin:22px 0 24px;
+  }
+  .hero-copy h1 em{font-style:italic;color:var(--gold-deep);}
+  .hero-copy p{color:var(--ink-soft);max-width:430px;font-size:16px;margin-bottom:36px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-visual{
+    position:relative;background:
+      radial-gradient(120% 120% at 80% 20%, #d9c7ad 0%, #b79b73 40%, #7c6443 100%);
+    overflow:hidden;
+  }
+  .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .hero-visual::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(28,27,25,.05),rgba(28,27,25,.35));
+  }
+  .hero-tag{
+    position:absolute;left:34px;bottom:34px;color:var(--ivory);z-index:2;
+  }
+  .hero-tag .eyebrow{color:var(--ivory);opacity:.85;}
+  .hero-tag h3{font-family:var(--serif);font-size:24px;font-weight:500;margin-top:6px;}
+
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--ivory-2);overflow:hidden;white-space:nowrap;padding:14px 0;
+  }
+  .marquee div{display:inline-block;animation:scroll 26s linear infinite;}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-soft);
+    margin:0 34px;}
+  .marquee span::before{content:"✦";color:var(--gold);margin-right:34px;font-style:normal;}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ===== Section heads ===== */
+  .section{padding:104px 0;}
+  .section-head{text-align:center;margin-bottom:58px;}
+  .section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,44px);margin:14px 0 12px;}
+  .section-head p{color:var(--muted);max-width:520px;margin:0 auto;}
+
+  /* ===== Product grid ===== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .card{background:var(--white);border:1px solid var(--line);transition:.4s ease;}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 50px -28px rgba(28,27,25,.4);}
+  .card .ph{height:340px;background:#ece4d6;position:relative;overflow:hidden;}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.6s;}
+  .card:hover .ph img{transform:scale(1.05);}
+  .card .ph::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 60%,rgba(28,27,25,.18));}
+  .card .tag{position:absolute;top:16px;left:16px;background:var(--ink);color:var(--ivory);
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;z-index:2;}
+  .card .info{padding:22px 24px 26px;display:flex;justify-content:space-between;align-items:flex-start;}
+  .card .info h4{font-family:var(--serif);font-size:20px;font-weight:500;}
+  .card .info .cat{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+  .card .info .price{font-size:17px;color:var(--gold-deep);white-space:nowrap;}
+
+  /* ===== Categories ===== */
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .cat{height:300px;position:relative;overflow:hidden;color:var(--ivory);
+    display:flex;align-items:flex-end;padding:26px;}
+  .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:.6s;}
+  .cat:hover img{transform:scale(1.07);}
+  .cat::after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,transparent 40%,rgba(28,27,25,.55));}
+  .cat span{position:relative;z-index:2;font-family:var(--serif);font-size:22px;font-weight:500;}
+  .cat small{position:relative;z-index:2;display:block;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;opacity:.8;margin-top:4px;}
+
+  /* ===== Story ===== */
+  .story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;background:var(--ivory-2);}
+  .story .pic{height:520px;background:#d9c7ad;overflow:hidden;}
+  .story .pic img{width:100%;height:100%;object-fit:cover;display:block;}
+  .story .txt{padding:80px 70px;}
+  .story .txt h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:16px 0 22px;}
+  .story .txt p{color:var(--ink-soft);margin-bottom:18px;}
+  .story .txt .sign{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold-deep);}
+
+  /* ===== Newsletter ===== */
+  .news{text-align:center;background:var(--ink);color:var(--ivory);padding:96px 28px;}
+  .news .eyebrow{color:var(--gold);}
+  .news h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,42px);margin:14px 0 14px;}
+  .news p{color:#cfc7ba;max-width:480px;margin:0 auto 32px;}
+  .news form{display:flex;max-width:520px;margin:0 auto;border:1px solid rgba(250,247,242,.4);}
+  .news input{flex:1;background:transparent;border:0;color:var(--ivory);padding:16px 20px;
+    font-size:14px;letter-spacing:.04em;outline:none;}
+  .news input::placeholder{color:#a89f90;}
+  .news button{border:0;background:var(--gold);color:var(--ink);padding:0 30px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:.3s;}
+  .news button:hover{background:var(--ivory);}
+
+  /* ===== Footer ===== */
+  footer{background:var(--ivory);border-top:1px solid var(--line);padding:64px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+  .foot-grid .brand{font-size:24px;margin-bottom:14px;}
+  .foot-grid p{color:var(--muted);font-size:14px;max-width:280px;}
+  .foot-col h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+    margin-bottom:18px;}
+  .foot-col ul{list-style:none;}
+  .foot-col li{margin-bottom:11px;}
+  .foot-col a{color:var(--muted);font-size:14px;transition:.3s;}
+  .foot-col a:hover{color:var(--gold-deep);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:12px;
+    letter-spacing:.06em;}
+  .foot-bottom .soc{display:flex;gap:20px;}
+  .foot-bottom .soc a:hover{color:var(--gold-deep);}
+
+  /* ===== Responsive ===== */
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr;}
+    .hero-visual{min-height:380px;}
+    .hero-copy{padding:72px 34px;}
+    .hero-copy h1{font-size:46px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .cats{grid-template-columns:repeat(2,1fr);}
+    .story{grid-template-columns:1fr;}
+    .story .pic{min-height:320px;}
+    .story .txt{padding:60px 34px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:600px){
+    nav ul{display:none;}
+    .grid{grid-template-columns:1fr;}
+    .cats{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .foot-bottom{flex-direction:column;gap:14px;}
+    .hero-copy h1{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Announcement -->
+  <div class="announce">Complimentary shipping on orders over <span>$250</span> &nbsp;·&nbsp; The Autumn Atelier Collection is now live</div>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">MAISON&nbsp;LUMIÈRE<small>Paris · Est. 1987</small></a>
+      <nav>
+        <ul>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#categories">Boutique</a></li>
+          <li><a href="#story">Maison</a></li>
+          <li><a href="#journal">Journal</a></li>
+        </ul>
+      </nav>
+      <div class="nav-icons">
+        <span>Search</span>
+        <span>Account</span>
+        <span>Bag (0)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Autumn / Winter 2026</span>
+      <h1>Quiet <em>luxury</em>, worn &nbsp;with intention.</h1>
+      <p>A curated wardrobe of timeless silhouettes, crafted from the finest natural fibres. Designed to be lived in, loved, and kept for years.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn">Explore the Collection</a>
+        <a href="#story" class="btn ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="image-search/elegant-woman-wearing-long-wool-coat-aut-1.jpg" alt="Woman wearing the signature Lumiére wool coat" loading="lazy" decoding="async" />
+      <div class="hero-tag">
+        <span class="eyebrow">Signature</span>
+        <h3>The Lumiére Coat</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee">
+    <div>
+      <span>Hand-finished seams</span><span>Natural fibres only</span><span>Made in Europe</span>
+      <span>Lifetime repairs</span><span>Carbon-neutral delivery</span>
+      <span>Hand-finished seams</span><span>Natural fibres only</span><span>Made in Europe</span>
+      <span>Lifetime repairs</span><span>Carbon-neutral delivery</span>
+    </div>
+  </div>
+
+  <!-- Collection -->
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Featured Pieces</span>
+        <h2>The Atelier Selection</h2>
+        <p>Our editors' picks for the season — considered essentials that define effortless elegance.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ph"><span class="tag">New</span>
+            <img src="image-search/wool-overcoat-fashion-product-minimal-be-1.jpg" alt="The Wool Overcoat in beige" loading="lazy" decoding="async" />
+          </div>
+          <div class="info">
+            <div>
+              <h4>The Wool Overcoat</h4>
+              <div class="cat">Outerwear</div>
+            </div>
+            <div class="price">$489</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph"><span class="tag">Bestseller</span>
+            <img src="image-search/silk-slip-dress-fashion-editorial-elegan-1.jpg" alt="Silk Slip Dress" loading="lazy" decoding="async" />
+          </div>
+          <div class="info">
+            <div>
+              <h4>Silk Slip Dress</h4>
+              <div class="cat">Evening</div>
+            </div>
+            <div class="price">$320</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph"><span class="tag">Limited</span>
+            <img src="image-search/cashmere-knit-sweater-fashion-editorial--1.jpg" alt="Cashmere Knit sweater" loading="lazy" decoding="async" />
+          </div>
+          <div class="info">
+            <div>
+              <h4>Cashmere Knit</h4>
+              <div class="cat">Knitwear</div>
+            </div>
+            <div class="price">$265</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="categories" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Shop by Category</span>
+        <h2>Find Your Moment</h2>
+      </div>
+      <div class="cats">
+        <a href="#" class="cat">
+          <img src="image-search/luxury-coats-jackets-outerwear-fashion-e-1.jpg" alt="Outerwear" loading="lazy" decoding="async" />
+          <span>Outerwear<small>Coats &amp; Jackets</small></span></a>
+        <a href="#" class="cat">
+          <img src="image-search/elegant-dresses-fashion-editorial-minima-1.webp" alt="Dresses" loading="lazy" decoding="async" />
+          <span>Dresses<small>Day to Evening</small></span></a>
+        <a href="#" class="cat">
+          <img src="image-search/cashmere-knitwear-fashion-editorial-soft-1.jpg" alt="Knitwear" loading="lazy" decoding="async" />
+          <span>Knitwear<small>Cashmere &amp; Wool</small></span></a>
+        <a href="#" class="cat">
+          <img src="image-search/luxury-fashion-accessories-handbag-minim-1.jpg" alt="Accessories" loading="lazy" decoding="async" />
+          <span>Accessories<small>The Finishing Touch</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="story">
+    <div class="pic">
+      <img src="image-search/tailor-atelier-workshop-sewing-elegant-f-1.jpg" alt="Tailor at work in the Maison Lumière atelier" loading="lazy" decoding="async" />
+    </div>
+    <div class="txt">
+      <span class="eyebrow">The Maison</span>
+      <h2>Slow fashion, made to be kept.</h2>
+      <p>Since 1987, Maison Lumière has championed a quieter kind of luxury — garments cut from natural fibres, finished by hand, and built to outlast trends.</p>
+      <p>Every piece passes through the hands of a single atelier, ensuring a quality you can feel and a story you can trace.</p>
+      <p class="sign">— Élise Lumière, Founder</p>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="news" id="journal">
+    <span class="eyebrow">The Journal</span>
+    <h2>Join the Inner Circle</h2>
+    <p>Be the first to discover new arrivals, private sales, and the stories behind each collection.</p>
+    <form onsubmit="return false;">
+      <input type="email" placeholder="Your email address" aria-label="Email address" />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a href="#" class="brand">MAISON LUMIÈRE</a>
+          <p>Timeless wardrobe essentials, crafted with intention in the heart of Paris.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Shop</h5>
+          <ul>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Outerwear</a></li>
+            <li><a href="#">Dresses</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Maison</h5>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Stores</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Care</h5>
+          <ul>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Maison Lumière. All rights reserved.</span>
+        <div class="soc">
+          <a href="#">Instagram</a>
+          <a href="#">Pinterest</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
